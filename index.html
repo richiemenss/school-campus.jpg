@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Godsent School Complex - Abura Dunkwa</title>
+  <style>
+    :root {
+      --blue-black: #070d19;
+      --blue-black-card: #0e172a;
+      --blue-black-deep: #040811;
+      --cream: #fdf6e3;
+      --cream-soft: #ebe0c5;
+      --cream-muted: #d4c7a9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--blue-black);
+      color: var(--cream);
+      line-height: 1.6;
+    }
+
+    /* Header & Logo */
+    header {
+      background-color: var(--blue-black-deep);
+      color: var(--cream);
+      padding: 0.85rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Fitted Header Crest Logo */
+   .brand img {
+      height: 58px;
+      width: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      padding: 3px 6px;
+      border-radius: 8px;
+      border: 2px solid var(--cream);
+      background-color: #ffffff;
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.85rem;
+      color: var(--cream-muted);
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: var(--cream);
+      text-decoration: none;
+      margin-left: 22px;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.75;
+      text-decoration: underline;
+    }
+
+    /* Hero Banner - Fitted to Wide Campus Photo */
+    .hero {
+      background: linear-gradient(rgba(7, 13, 25, 0.72), rgba(7, 13, 25, 0.86)), url('school-campus.jpg') center top / cover no-repeat;
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--cream);
+      padding: 50px 20px;
+    }
+
+    /* Fitted Hero Crest Logo */
+    .hero-crest {
+      width: 210px;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 3px solid var(--cream);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+      margin-bottom: 18px;
+      background-color: #10826f;
+    }
+    .hero h2 {
+      font-size: 2.7rem;
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero .motto {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 14px;
+    }
+
+    .hero .levels-badge {
+      background-color: rgba(253, 246, 227, 0.15);
+      border: 1px solid var(--cream);
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      margin-bottom: 28px;
+      max-width: 650px;
+      color: var(--cream-soft);
+    }
+
+    .btn {
+      background-color: var(--cream);
+      color: var(--blue-black);
+      padding: 12px 28px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      border: 2px solid var(--cream);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      color: var(--cream);
+    }
+
+    /* Info Bar */
+    .info-bar {
+      background-color: var(--cream);
+      color: var(--blue-black);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 30px 5%;
+      text-align: center;
+    }
+
+    .info-box h3 {
+      color: var(--blue-black);
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .info-box p {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 5%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--cream);
+      font-size: 2rem;
+      margin-bottom: 35px;
+      letter-spacing: 0.5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--blue-black-card);
+      padding: 28px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+      border-top: 4px solid var(--cream);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--cream);
+    }
+
+    .card .level-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--blue-black);
+      background-color: var(--cream);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--cream-muted);
+    }
+
+    /* Fitted Campus Photo inside Card */
+    .campus-card-img {
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(253, 246, 227, 0.3);
+      display: block;
+    }
+
+    /* Contact & Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+      background: var(--blue-black-card);
+      padding: 35px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(253, 246, 227, 0.25);
+    }
+
+    .phone-links {
+      margin: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phone-links a {
+      background-color: var(--cream);
+      color: var(--blue-black);
+      padding: 12px 18px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      border: 2px solid var(--cream);
+      transition: all 0.3s;
+    }
+
+    .phone-links a:hover {
+      background-color: transparent;
+      color: var(--cream);
+    }
+
+    .phone-links a.whatsapp {
+      background-color: transparent;
+      color: var(--cream);
+      border: 2px solid var(--cream);
+    }
+
+    .phone-links a.whatsapp:hover {
+      background-color: var(--cream);
+      color: var(--blue-black);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      padding: 12px;
+      background-color: var(--blue-black);
+      color: var(--cream);
+      border: 1px solid rgba(253, 246, 227, 0.4);
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--cream-muted);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cream);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--blue-black-deep);
+      color: var(--cream-muted);
+      text-align: center;
+      padding: 22px;
+      margin-top: 40px;
+      border-top: 2px solid var(--cream);
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+      .brand {
+        flex-direction: column;
+      }
+      nav a {
+        margin: 0 10px;
+      }
+      .hero h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="school-logo.jpg" alt="Godsent School Complex Crest">
+      <div class="brand-text">
+        <h1>GODSENT SCHOOL COMPLEX</h1>
+        <span>"No Cross, No Crown" — Abura Dunkwa</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#academics">Academics</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <img src="school-logo.jpg" alt="Godsent School Complex Crest" class="hero-crest">
+    <h2>Welcome to Godsent School Complex</h2>
+    <div class="motto">"No Cross, No Crown"</div>
+    <div class="levels-badge">CRECHE TO J.H.S. &bull; DAY AND BOARDING</div>
+    <h3>P.O. BOX 65, Abura Dunkwa</h3>
+    <br>
+    <p>Nurturing academic excellence, moral discipline, and bright futures in Abura Dunkwa.</p>
+    <a href="#contact" class="btn">Enroll Your Child</a>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-box">
+      <h3>CLASSES OFFERED</h3>
+      <p>Creche to J.H.S. (Day & Boarding)</p>
+    </div>
+    <div class="info-box">
+      <h3>LOCATION</h3>
+      <p>Abura Dunkwa, Central Region</p>
+    </div>
+    <div class="info-box">
+      <h3>OPENING HOURS</h3>
+      <p>6:00 AM to 6:00 PM</p>
+    </div>
+    <div class="info-box">
+      <h3>CONTACT NUMBERS</h3>
+      <p>0546797207 / 0248723023 / 0242810621</p>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Quality Education</h3>
+        <p>Dedicated teachers committed to strong academic standards and individual student progress from Creche through J.H.S.</p>
+      </div>
+      <div class="card">
+        <img src="school-campus.jpg" alt="Godsent School Complex Gate and Campus" class="campus-card-img">
+        <h3>Safe Campus</h3>
+        <p>A secure, gated, and serene environment in Abura Dunkwa built for focused learning.</p>
+      </div>
+      <div class="card">
+        <h3>Moral & Skill Training</h3>
+        <p>Instilling strong character, discipline, and practical skills to prepare students for leadership.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="academics">
+    <h2 class="section-title">Academic Programs (Creche – J.H.S.)</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>stages</h3>
+        <span class="level-tag">Creche, Nursery , K.G. 1 & 2 ,  basic 1 - 9</span>
