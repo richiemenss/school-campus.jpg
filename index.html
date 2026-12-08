@@ -327,6 +327,94 @@
       border-top: 2px solid var(--cream);
     }
 
+
+    /* Academic stages: two display modes */
+    .view-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin: -15px auto 30px;
+      width: fit-content;
+      border: 2px solid var(--cream);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .view-toggle button {
+      background: transparent;
+      color: var(--cream);
+      border: none;
+      padding: 9px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .view-toggle button + button {
+      border-left: 2px solid var(--cream);
+    }
+
+    .view-toggle button[aria-pressed="true"] {
+      background: var(--cream);
+      color: var(--blue-black);
+    }
+
+    .view-toggle button:focus-visible {
+      outline: 3px solid var(--cream-muted);
+      outline-offset: -5px;
+    }
+
+    .stages .stage-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--cream);
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    /* List view */
+    .stages.list-view {
+      grid-template-columns: 1fr;
+      gap: 0;
+      background: var(--blue-black-card);
+      border-radius: 8px;
+      border: 1px solid rgba(253, 246, 227, 0.25);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .stages.list-view .card {
+      display: grid;
+      grid-template-columns: 34px 170px 190px 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 22px;
+      border-radius: 0;
+      border-top: none;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .stages.list-view .card + .card {
+      border-top: 1px solid rgba(253, 246, 227, 0.18);
+    }
+
+    .stages.list-view .stage-num,
+    .stages.list-view h3,
+    .stages.list-view .level-tag {
+      margin: 0;
+    }
+
+    .stages.list-view .level-tag {
+      justify-self: start;
+    }
+
     @media (max-width: 650px) {
       header {
         flex-direction: column;
@@ -341,6 +429,13 @@
       }
       .hero h2 {
         font-size: 2rem;
+      }
+      .stages.list-view .card {
+        grid-template-columns: 34px 1fr;
+        gap: 6px 14px;
+      }
+      .stages.list-view .card > :nth-child(n+3) {
+        grid-column: 2;
       }
     }
   </style>
@@ -374,6 +469,14 @@
   </div>
 
   <div class="info-bar">
+    <div class="info-box">
+      <h3>ESTABLISHED</h3>
+      <p>October, 2005</p>
+    </div>
+    <div class="info-box">
+      <h3>FOUNDER</h3>
+      <p>Mr Gideon Gyan-King</p>
+    </div>
     <div class="info-box">
       <h3>CLASSES OFFERED</h3>
       <p>Creche to J.H.S. (Day & Boarding)</p>
@@ -413,7 +516,66 @@
 
   <section id="academics">
     <h2 class="section-title">Academic Programs (Creche – J.H.S.)</h2>
-    <div class="grid">
+
+    <div class="view-toggle" role="group" aria-label="Choose how to display the stages">
+      <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+      <button type="button" data-view="list" aria-pressed="false">List</button>
+    </div>
+
+    <div class="grid stages" id="stages">
       <div class="card">
-        <h3>stages</h3>
-        <span class="level-tag">Creche, Nursery , K.G. 1 & 2 ,  basic 1 - 9</span>
+        <span class="stage-num">1</span>
+        <h3>Creche</h3>
+        <span class="level-tag">Creche</span>
+        <p>Caring, play-based first steps for our youngest learners.</p>
+      </div>
+      <div class="card">
+        <span class="stage-num">2</span>
+        <h3>Nursery</h3>
+        <span class="level-tag">Nursery</span>
+        <p>Early language, numbers and social skills through guided activities.</p>
+      </div>
+      <div class="card">
+        <span class="stage-num">3</span>
+        <h3>Kindergarten</h3>
+        <span class="level-tag">K.G. 1 &amp; 2</span>
+        <p>Building reading, writing and counting readiness for primary school.</p>
+      </div>
+      <div class="card">
+        <span class="stage-num">4</span>
+        <h3>Primary</h3>
+        <span class="level-tag">Basic 1 – 6</span>
+        <p>A strong foundation across core subjects with close attention to each pupil.</p>
+      </div>
+      <div class="card">
+        <span class="stage-num">5</span>
+        <h3>Junior High School</h3>
+        <span class="level-tag">Basic 7 – 9 (J.H.S.)</span>
+        <p>Focused preparation for the B.E.C.E. and the next stage of education.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var stages = document.getElementById('stages');
+      var buttons = document.querySelectorAll('.view-toggle button');
+      function setView(view) {
+        stages.classList.toggle('list-view', view === 'list');
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.view === view));
+        });
+        try { localStorage.setItem('stagesView', view); } catch (e) {}
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { setView(b.dataset.view); });
+      });
+      try {
+        var saved = localStorage.getItem('stagesView');
+        if (saved === 'list' || saved === 'cards') setView(saved);
+      } catch (e) {}
+    })();
+  </script>
+
+</body>
+</html>
